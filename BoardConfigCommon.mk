@@ -112,13 +112,28 @@ TARGET_KERNEL_EXT_MODULES := \
 	qcom/opensource/graphics-kernel \
 	qcom/opensource/wlan/platform \
 	qcom/opensource/wlan/qcacld-3.0/.kiwi_v2 \
-	qcom/opensource/bt-kernel \
-	nxp/opensource/driver
+	qcom/opensource/bt-kernel
 
 BOOT_KERNEL_MODULES := $(strip $(shell cat $(COMMON_PATH)/modules.load.recovery))
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.vendor_dlkm))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.first_stage))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD  := $(strip $(shell cat $(COMMON_PATH)/modules.load.recovery))
+
+ifeq ($(TARGET_USES_ST_NFC),true)
+TARGET_KERNEL_EXT_MODULES += \
+	st/opensource/driver \
+	st/opensource/se-gpio
+
+BOARD_VENDOR_KERNEL_MODULES_LOAD += \
+	stm_nfc_i2c.ko \
+	stm_st54se_gpio.ko
+else
+TARGET_KERNEL_EXT_MODULES += \
+	nxp/opensource/driver
+
+BOARD_VENDOR_KERNEL_MODULES_LOAD += \
+    nxp-nci.ko
+endif
 
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 201326592
@@ -189,6 +204,10 @@ DEVICE_MANIFEST_FILE := \
     $(COMMON_PATH)/configs/vintf/manifest_kalama.xml \
     $(COMMON_PATH)/configs/vintf/manifest_xiaomi.xml
 
+ifneq ($(TARGET_USES_ST_NFC),true)
+DEVICE_MANIFEST_FILE += \
+    $(COMMON_PATH)/configs/vintf/manifest_nxp_nfc.xml
+endif
 # Vendor security patch
 VENDOR_SECURITY_PATCH := 2026-08-01
 

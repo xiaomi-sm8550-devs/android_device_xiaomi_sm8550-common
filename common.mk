@@ -261,7 +261,16 @@ PRODUCT_PACKAGES += \
 
 # NFC
 PRODUCT_PACKAGES += \
+    com.android.nfc_extras \
     nqnfcinfo
+
+ifeq ($(TARGET_USES_ST_NFC),true)
+PRODUCT_PACKAGES += \
+    android.hardware.nfc-service.st
+
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.nfc_cfg.config_file_name=libnfc-nci-st.conf
+endif
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/nfc/,$(TARGET_COPY_OUT_ODM)/etc)
