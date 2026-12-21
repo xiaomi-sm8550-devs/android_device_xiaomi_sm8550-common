@@ -54,6 +54,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
     'odm/lib64/libmt@1.3.so': blob_fixup()
         .replace_needed('libcrypto.so', 'libcrypto-v33.so'),
+    'odm/bin/hw/android.hardware.biometrics.face-aidl-service': blob_fixup()
+        .sig_replace('29 31 9c 1a', 'e9 03 1f 2a'),
     (
         'odm/bin/mifaced@1.0',
         'odm/lib64/libmiface.so'
