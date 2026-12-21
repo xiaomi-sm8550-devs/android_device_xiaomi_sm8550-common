@@ -786,9 +786,6 @@ vendor/etc/tzlog.dict
 # NFC (NXP)
 odm/bin/hw/vendor.nxp.hardware.nfc@2.0-service
 odm/etc/init/vendor.nxp.hardware.nfc@2.0-service.rc
-odm/etc/libnfc-nci.conf
-odm/etc/libnfc-nxp.conf
-odm/etc/libnfc-nxp_RF.conf
 odm/lib64/nfc_nci.nqx.default.hw.so
 vendor/lib64/libsn100u_fw.so;FIX_SONAME
 vendor/lib64/se_nq_extn_client.so
