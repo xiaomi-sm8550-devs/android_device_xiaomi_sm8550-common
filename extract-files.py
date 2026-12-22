@@ -56,11 +56,14 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libcrypto.so', 'libcrypto-v33.so'),
     'odm/bin/hw/android.hardware.biometrics.face-aidl-service': blob_fixup()
         .sig_replace('29 31 9c 1a', 'e9 03 1f 2a'),
-    (
-        'odm/bin/mifaced@1.0',
-        'odm/lib64/libmiface.so'
-    ): blob_fixup()
+    'odm/bin/mifaced@1.0': blob_fixup()
         .replace_needed('libcamera2ndk_vendor.so', 'libcamera2ndk_vendor.xiaomi.so'),
+    'odm/lib64/libmiface.so': blob_fixup()
+        .replace_needed('libcamera2ndk_vendor.so', 'libcamera2ndk_vendor.xiaomi.so')
+        .sig_replace(
+            '88 02 40 b9 a8 00 00 34 28 00 00 b0',
+            '88 02 40 b9 1f 20 03 d5 28 00 00 b0',
+        ),
     (
         'vendor/bin/hw/android.hardware.security.keymint-service-qti',
         'vendor/lib64/libqtikeymint.so'
